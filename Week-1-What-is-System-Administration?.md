@@ -124,4 +124,10 @@ Let's say you need to make some changes:
     - **Test Environment** 
       - A virtual machine running the same configuration as a production environment, but isn't actually serving any users of the service.  
 
-If you're in charge of an important service that you need to keep running during a configuration change, we recommend that you have a secondary or a stand-by machine.
+If you're in charge of an important service that you need to keep running during a configuration change, we recommend that you have a secondary or a stand-by machine. 
+  - **Secondary or Stand-by Machine** 
+    - This machine will be exactly the same as a production machine, but won't receive any traffic from actual users until you enable it to do so. 
+    - Once you've tested your changes in the test environment and are ready to deploy them to production, first, apply the changes to the secondary machine. Once the changes have been applied, make the stand-by machine and primary machine, and then apply the changes to the other machine. 
+
+- **Canaries** 
+  - This is when testing a new software version or a new feature with real users in a live (production) environment. It is done by pushing some code changes live to a small group of end users who are usually unaware that they are receiving new code.
