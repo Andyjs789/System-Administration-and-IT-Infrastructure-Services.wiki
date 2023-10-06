@@ -76,7 +76,7 @@ The standard vendor lifecycle can be categorized into three contract phases and 
           - The organization should keep detailed records of any vendor or third-party warranties provided for the deliverables from the vendor engagement. All stakeholders should be made aware of the inclusions, exclusions, and expiration dates of the warranties.
         - Post-contract support: 
           - The organization should keep detailed records of any services, like technical support, supplied in the post-contract phase. The organization’s contract with the vendor should have a clearly defined maintenance clause or a statement that post-contract support is not included. 
-
+# Applying Changes  
 ## Recording My Actions  
 
 When you are going to make changes in a machine, it’s very important to have a clear plan of what you are going to do and to store the actions that you actually took.
@@ -112,3 +112,16 @@ If you are going to be performing an action that needs to be done graphically an
 [OBS](https://obsproject.com/)
  or 
 [VLC](https://www.videolan.org/vlc/index.html)
+
+## Never Test in Production    
+
+- **Production** 
+  - The parts of the infrastructure where a certain service executed and served to its users. 
+    - If you host a website, the service that deliver the website content to the users are the production service. 
+
+Let's say you need to make some changes: 
+  - It could be adding a new service, changing the configuration of an existing service, updating the operating system, or maybe shutting down the service as running. How do you go about doing that? The key to safely making these changes is to always run them through a test environment first. 
+    - **Test Environment** 
+      - A virtual machine running the same configuration as a production environment, but isn't actually serving any users of the service.  
+
+If you're in charge of an important service that you need to keep running during a configuration change, we recommend that you have a secondary or a stand-by machine.
