@@ -131,3 +131,57 @@ If you're in charge of an important service that you need to keep running during
 
 - **Canaries** 
   - This is when testing a new software version or a new feature with real users in a live (production) environment. It is done by pushing some code changes live to a small group of end users who are usually unaware that they are receiving new code.
+    - This way only a subset of users get exposed to any errors that show up. 
+
+## Assessing Risk  
+
+You should always have a test instance for trying out changes. But it might not be worth having a secondary server if nobody cares about downtime. How do you decide how much time and effort to invest?  
+  - We can assess the risk involved by considering how important the service is to the infrastructure and how many users would be impacted if the service went down. 
+    - If the centralized authentication system is down, no one will ever be able to log in.
+    - If the billing system is unreachable, the company won't be able to receive payments. 
+    - If your backups are lost, you have no safeguards in the event of a disaster.  
+
+In general, the more users your service reaches, the more you'll want to ensure that change aren't disruptive, the more important your services to your company's operations, the more you'll work to keep the service up. 
+
+## Fixing Things the Right Way    
+
+Before you start fixing it, make sure you can recreate the error as you'll want to test your solution to make sure the problem is gone after you apply the fix. 
+  - This is called a **Reproduction Case** 
+    - Creating a roadmap to retrace the steps that led the user to an unexpected outcome, like reaching an error page. 
+    - Recreating the error. 
+    - When looking for a reproduction case, there are 3 questions you want to focus on:
+      - What steps did you take to get to this point?
+      - What's the unexpected or bad result?
+      - What's the expected result? 
+
+# Module 1 Glossary  
+
+- **Cloud computing:** The concept and technological approach of accessing data, using applications, storing files, etc. from anywhere in the world as long as you have an internet connection
+
+- **Data center:** A facility that stores hundreds, if not thousands of servers
+
+- **Deployment:** Hardware is set up so that the employee can do their job
+
+- **IT Infrastructure:** The software, the hardware, network, and services required for an organization to operate in an enterprise IT environment
+
+- **KVM Switch:** Keyboard, video, & mouse switch that looks like a hub that you can connect multiple computers to and control using one keyboard, mouse, and monitor
+
+- **Maintenance:** Where software is updated and hardware issues are fixed if, and when, they occur
+
+- **Procurement:** Hardware is purchased or reused for an employee
+
+- **Production:** The parts of the infrastructure where certain services are executed and serve to its users production
+
+- **Reproduction case:** Recreating an error to test a solution to make sure the problem is gone after a fix has been applied
+
+- **Retirement:** Hardware becomes unusable or no longer needed, and it needs to be properly removed from the fleet
+
+- **Rollback:** Reverting to the previous state before you made changes
+
+- **Secondary or stand-by machine:** A machine that is the same as a production machine, but won't receive any traffic from actual users until enabled
+
+- **Server:** Software or a machine that provides services to other software or machines
+
+- **System Administration:** The field in IT that is responsible for maintaining reliable computer systems, in a Multi-user environment
+
+- **Test environment:** A virtual machine running the same configuration as a production environment, but isn't actually serving any users of the service
