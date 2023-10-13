@@ -198,3 +198,100 @@ The example is used is the user is unable to access Google
       - From here, we can rule out if DNS is an issue by verifying that the hostname points to a name server. If we copy the IP address or the results and paste it into the web browser, it should resolve the website name if DNS is working. 
 > Within the example you find that DNS settings aren't working correctly. When using the IP address it's different form the IP address your received when you pinged google. 
   - This example was not working because the IP address in your Local Files was named www.google.com therefore, it was redirecting you back to your original address. 
+
+
+# Managing System Services  
+## What do Services Look like in Action    
+
+Background processes = Services = Daemons 
+  - This means that the program doesn't need to interact with a user through the graphical interface or the command line interface to provide the necessary service. The operating system ensures that the program is running. 
+
+Services are usually configured to start when the machine boots, so that if there's a power outage or a similar event that causes the machine to reboot, you won't need a system administrator to manually start the service. 
+
+## Managing Servers in Linux    
+
+NTP on Ubuntu include a daemon that runs on the machine and is in charge of synchronizing the clock using NTP. 
+  - We can check that there's an NTP Daemon running on this machine using the service command: 
+    - service ntp status  
+![image](https://github.com/Andyjs789/System-Administration-and-IT-Infrastructure-Services/assets/123623728/e37ffaa4-2e32-4814-9aeb-4b9e51174836)  
+
+    - If at any point it detects that the clock has drifted, it adjusts the time in a very small increment. It will add or remove 0.5 milliseconds per second until it reaches the desired time. 
+      - It uses very small increments so that other services which depend on the clock to perform their tasks won't be affected by a sudden adjustment of the time. 
+      - If the daemon detects the time has changed more than 128 milliseconds, it assumes that something else is going on and will not interfere. 
+    - To manually change the date and time of the service:
+      - sudo date -s "2017-01-01 00:00:00" 
+        - Because this is over the 128 millisecond it will not correct itself. 
+    - How do we make it catch up to the present? 
+      - There's an option in the NTP daemon that allows it to drastically adjust the clock when it's starting. This is because the daemon is expected to start very early in the process when the machine is building up. There shouldn't be any time dependent services running at that point. 
+      - Manually restarting the service will restart the time. 
+        - Two ways to do this: 
+          - sudo service ntp stop THEN sudo service ntp start
+          - sudo service ntp restart 
+        - Both ways will set the time back to the present. 
+
+## Managing Services in Windows    
+
+For this example, we will be looking into the Windows update service. This service is in charge of detecting software updates for either the operating system or other installed programs, downloading them and having them ready to be applied to the system. 
+  - In Power Shell, type:
+    - Get-Service wuauserv 
+      - wuauserv = windows update service (shorthand way of writing it) 
+    - To get more information: 
+      - Get-service wuaserv | Format-list * 
+        - This will show us what type of service it is and how it's configured to run. It's a good way to get additional information on the service you're interested in. 
+    - Now we will stop, check and start the service. 
+> NOTE: Remember that only admins can start or stop a service. 
+      - Stop-Service wuauserv 
+      - Get-Service wuauserv 
+        - This will tell you what the condition of the status is for the Windows update. 
+      - Start-Service wuauserv 
+      - Get-Service 
+        - This will list all services that are registered in the system using the Get-Service command. 
+  - We can also perform these same actions graphically using the services management console. 
+    - Start menu and type in: Services 
+      - This console shows us all the services in the system. The ones that are running will say running in the status column, while the ones that aren't running won't say anything in the status column. 
+      - We can find the Windows update utility at the end of the list. We can stop it by right clicking on it. 
+
+## Configuring Services in Linux    
+
+
+On Windows most of the configuration is stored in the registry. This can be modified using graphical wizards or using the set service command. On Linux, the configuration files for the installed services are located in the /etc directory. And while some software may ship graphical configuration editors, you typically have to edit the configuration files with a text editor. 
+
+Most services are enabled as soon as you install them because the defaults are good enough to safely start serving right away. We shall use a FTP server called vsftpd in this example. 
+  - To get vsftpd
+    - sudo apt install vsftpd 
+  - service vsftpd status
+    - This will just tell us if the service is running. 
+  - We can also verify that it's running by connecting to the ftp server with an ftp client. 
+    - lftp local host
+      - Lftp is an FTP client program that allows us to connect to an FTP server. 
+      - We cannot access this server normally because it will ask for a password. It makes sense that the default behavior of the FTP server is to be locked down. To enable anonymous connections, we'll have to do that explicitly. 
+        - To do that I'll edit the configuration file for this service that's located in the /etc/vsftpd.config to change the anonymous enable setting from No to Yes. 
+          - sudo vin /etc/vsftpd.config 
+            - Change the "anonymous_enable = NO" to Yes by typing it in and then save.
+        - We've made the change but we aren't done yet. If we try to connect again, ls will still fail.            
+          - This will also happen with other services because most services read their configuration when they start and then keep it in memory while they're running. In order for our service to re-read the configuration, we need to tell it to reload. 
+            - **Reload** 
+              - The service re-reads the configuration without having to stop and start. 
+              - sudo service vsftpd reload 
+
+## Configuring Services in Windows    
+
+For this example, we'll be using Internet Information Services, the feature offered by Windows to serve web pages. 
+  - Enable this feature by going to the Windows Control Panel 
+    - This is under programs with the administrative symbol that states "Turn Windows features on or off" 
+![image](https://github.com/Andyjs789/System-Administration-and-IT-Infrastructure-Services/assets/123623728/188a9a3b-6e23-4831-8e56-5bdf573f91c3)
+
+    - This will lead you to the Server Manager, and after hitting the "next" button 3 times, you will end up in the picture above. 
+    - Click on Web Server IIS and then "Add features" following that, you will hit next until you hit install. 
+    - Once install is complete, there should be a new option called IIS. 
+      - We can configure this service by right-clicking on the entry, and then selecting Internet Information Services Manager. 
+    - Expand the drop down menu on your server option on the left
+    - Then click sites. 
+      - These are the websites that are handled by this service. 
+    - Right clicking sites can also give you the option to add new websites. 
+      - 8080 port. 
+        - So that the default website can run in the default port, port 80, while our example website can run in a separate port.
+
+- **inet directory** 
+  - The directory normally used to serve websites when using IIS. 
+    - C:\inetpub 
