@@ -295,3 +295,7 @@ For this example, we'll be using Internet Information Services, the feature offe
 - **inet directory** 
   - The directory normally used to serve websites when using IIS. 
     - C:\inetpub 
+
+# Configuring Network Services  
+## Configuring DNS with Dnsmasq    
+
