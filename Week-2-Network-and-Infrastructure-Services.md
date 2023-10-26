@@ -299,3 +299,14 @@ For this example, we'll be using Internet Information Services, the feature offe
 # Configuring Network Services  
 ## Configuring DNS with Dnsmasq    
 
+- **dnsmasq** 
+  - A program that provides DNS, DHCP, TFTP, and PXE services in a simple package. 
+    - Start by installing dnsmasq
+      - sudo apt install dnsmasq
+    - It provides a cache for DNS queries, this means that you can make DNS requests to it and it will remember the answers. This way your machine doesn't need to ask an external DNS server each time you make the query. 
+      - In order to check this functionality, we'll use command *dig* 
+        - This lets us query DNS surface and see their answers.  
+        - EX: dig www.example.com @localhost 
+![image](https://github.com/Andyjs789/System-Administration-and-IT-Infrastructure-Services/assets/123623728/a2b91352-b62d-490e-aef8-4d2bcf96ac40) 
+
+        - The part after the @ sign indicates which DNS server we want to use. Here we have the reply from our query.
