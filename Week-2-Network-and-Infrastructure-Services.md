@@ -310,3 +310,7 @@ For this example, we'll be using Internet Information Services, the feature offe
 ![image](https://github.com/Andyjs789/System-Administration-and-IT-Infrastructure-Services/assets/123623728/a2b91352-b62d-490e-aef8-4d2bcf96ac40) 
 
         - The part after the @ sign indicates which DNS server we want to use. Here we have the reply from our query.
+            - Our DNS server is telling us the IP address for the domain, example.com 
+
+![image](https://github.com/Andyjs789/System-Administration-and-IT-Infrastructure-Services/assets/123623728/e7bf18d0-62d2-45f1-80e4-b583b0bba90d)  
+
