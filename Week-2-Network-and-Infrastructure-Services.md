@@ -314,3 +314,56 @@ For this example, we'll be using Internet Information Services, the feature offe
 
 ![image](https://github.com/Andyjs789/System-Administration-and-IT-Infrastructure-Services/assets/123623728/e7bf18d0-62d2-45f1-80e4-b583b0bba90d)  
 
+        - We can run the service in debug mode, so we get more information about what's going on behind the scenes. This isn't how you would normally run the service, but it's useful for understanding what's happening
+          - sudo dnsmasq -d -q
+            - By passing d and q, we're telling the dnsmasq that we want to run it in debug mode, and that we want it to log the queries that we execute. 
+
+![image](https://github.com/Andyjs789/System-Administration-and-IT-Infrastructure-Services/assets/123623728/91c2bdca-10a8-4e72-9ea5-fdb965e97444)
+            
+            - You can see here, that the second time he typed the command in, the website was cached. 
+
+There are more things the dnsmasq can do; we can give it a list of host names in IPs and have this service give authoritative answers for them. 
+Remember that when trying to resolve a host name to an IP there can be serviced, that store the information about the mappings, which can then provide the authoritative answers, while other servers will only be able to forward and delegate the queries to the server that had the information. 
+
+  - You just have to list which IP is associated with each host. We use the h parameter to tell us dnsmasq that we want to include this list in the information being served. 
+     - sudo dnsmasq -d -q -H myhosts.txt 
+
+Asking for information it does not have. 
+  - dig hydrogen.local @localhost 
+    - ![image](https://github.com/Andyjs789/System-Administration-and-IT-Infrastructure-Services/assets/123623728/19f5495f-61e0-4726-aad4-1e194d85fcbf)  
+    
+    - We see that it replied that the authoritative servers or the root servers, but that it couldn't find any results, and what did the running dnsmasq say? Since the requested name isn't in the list of hosts known to our DNS server, it forwards the query to the configured DNS server. The reply for that was NX domain, which means non-existent domain.
+
+## Configuring DHCP with Dnsmasq  
+
+- **DHCP server** 
+  - A DHCP server is usually set up on a machine or a device that has a static IP address configured to the network interface which is being used to serve the DHCP queries. That interface is then connected to the physical network that you want to configure it through DHCP, which can have any number of machines on it. That interface is then connected to the physical network that you want to configure it through DHCP, which can have any number of machines on it.
+  - DHCP client usually run on two separate machines. But for this example, we'll be doing a simulation on one machine. In this example machine we have an interface called eth_srv 
+    - IP address show eth_srv
+![image](https://github.com/Andyjs789/System-Administration-and-IT-Infrastructure-Services/assets/123623728/e933d396-be5e-4abb-a786-ead0f7f7db8a)
+
+      - This command shows us that this interface has the 192.168.1.1 IP address. The /24 pot indicates that this IP is in a network that goes from 192.168.1.0 to 192.168.1.255. 
+      - The interface also has an IPV6 address configured, but we won't go into IPV6 for this example. 
+    - We also have an interface called eth_cli, which is the interface that we'll use to simulate a client requesting an address using DHCP. 
+      - IP address show eth_cli 
+![image](https://github.com/Andyjs789/System-Administration-and-IT-Infrastructure-Services/assets/123623728/e220cc98-2a30-4214-bafb-7b67cf2a99c8)
+
+    - We can see that this interface doesn't have an IPV4 address configured. We'll change this by using our DHCP server. To do this, we need to provide additional configurations to dnsmasq. 
+      - Looking into the configuration file. cat dhcp.config 
+![image](https://github.com/Andyjs789/System-Administration-and-IT-Infrastructure-Services/assets/123623728/647a6d79-112e-43f9-8446-d7a12a238e3d)
+
+        - The interface option tells dnsmasq that it should listen for DHCP queries on the eth_srv interface. 
+        - The bind interfaces option tells it not to listen on any other interfaces for any queries.
+          - This allows us to have more than one dnsmasq server running at the same time, each on its own interface.
+        - The domain option tells the clients the networks domain name and will be used for querying host names. 
+        - Then we have two different DHCP options, which are additional information that will be transmitted to DHCP clients when the IP is assigned. In this case, we're telling clients what to configure as a default gateway and which DNS servers should be used.
+        - Finally, we configure the DHCP range. This is the range of IP addresses that the DHCP server can handle. Depending on your specific setup, you may want to reserve some of the addresses in your network for machines that need to have a static address. 
+          - The last value in the DHCP range line is the length of the lease time for the IP address. In this case, it's 12 hours, which means that once an address is assigned to a machine, it will be reserved for that machine for those 12 hours. If the lease expires without the client renewing it, the address can be assigned to a different machine. 
+    - Now we tell the dnsmasq to start listening for queries using this config. 
+      - sudo dnsmasq -d -q -c dhcp.config 
+        - ![image](https://github.com/Andyjs789/System-Administration-and-IT-Infrastructure-Services/assets/123623728/a21c228c-c618-4d4b-bafd-b8aeebd8a156)
+
+          - We can see in the output that dnsmasq is listening for DHCP queries on the eth_srv interface with the options that we set in our configuration file. 
+        - sudo dhclient -i eth_cli -v 
+          - v for verbose to see the full output of what's happening. 
+          - Here we see the packets being exchanged and how our client got the IP address 192.168.1.80. We also see that the DHCP client expects to renew the address before it expires.
