@@ -367,3 +367,15 @@ Asking for information it does not have.
         - sudo dhclient -i eth_cli -v 
           - v for verbose to see the full output of what's happening. 
           - Here we see the packets being exchanged and how our client got the IP address 192.168.1.80. We also see that the DHCP client expects to renew the address before it expires.
+
+# Module 2 Glossary  
+ 
+- **Domain Name System (DNS):** A global and highly distributed network service that resolves strings of letters, such as a website name, into an IP address
+
+- **Intranet:** An internal network inside a company, accessible if you are on a company’s network
+
+- **NTP:** Network Time Protocol, keeping clocks synchronized on machines connected to a network
+
+- **Proxy server:** An intermediary between a company's network and the Internet, receiving network traffic and relaying that information to the company network
+
+- **Server operating systems:** Regularly operating systems that are optimized for server functionality
