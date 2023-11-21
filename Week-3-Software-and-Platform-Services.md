@@ -69,7 +69,7 @@ Depending on the organization you might need to get your users things like softw
       - How to enable TLS
         - You need a digital certificate of trust from *Certificate Authority*
           - This will verify that your website is safe and that you are who you say you are and you're able to install it to your web server and it'll change to HTTPS from HTTP. 
-    - ** Secure Socket Layer Protocol (SSL)** 
+    - **Secure Socket Layer Protocol (SSL)** 
       - A way of securing communication between a web server and client. 
         - This is old and outdated, simply put, SSL version 3.0 was TLS 1.0. 
     
