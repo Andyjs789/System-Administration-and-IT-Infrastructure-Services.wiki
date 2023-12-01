@@ -13,6 +13,7 @@
       - The containers are referred to as organizational units or OUs and they can contain objects or more organization units. 
         - Similar in organization to a file system. 
           - OUs are like folders which can contain individual files or objects for directory service. OUs can also contain additional folders. 
+
 ![image](https://github.com/Andyjs789/System-Administration-and-IT-Infrastructure-Services/assets/123623728/05b87a76-dca3-4083-9c41-245449c072ac)  
 
   - Sub members inherit their characteristics of their parent OU. So any changes made to the higher level users OU would affect all sub values including sales, marketing and engineering. 
@@ -60,3 +61,40 @@ If you are a systems administrator, then you might have permission to do things 
 - If you or another person change roles in the company, then all you have to do is change the groups that you're part of, not the rights that you have to directly access resources. 
 
 You can also centralize configuration management, just like you don't want to run around to every computer to configure user accounts. You wouldn't want to do that to set up printers, configure software, or mount network file systems. By centralizing the configuration management of your computers and software, you can create rules about how things should work in your organization.
+
+# LDAP  
+## What is LDAP    
+
+**Lightweight Directory Access Protocol (LDAP)**  
+  - Helps users find data about organizations, persons, and more. 
+  - LDAP has two main goals:
+    - To store data in the LDAP directory
+    - Authenticate users to access the directory
+  - You can create new user objects and modify/delete entries in the directory server database. 
+  - An LDAP entry is just a collection of information that's used to describe something. 
+    - EX: dn: CN=Devan Sri-Tharan, OU=Sysadmin, DC=example, DC=com
+      - DN: Distinguished name. 
+      - CN: Common Name
+      - OU: Organizational unit
+      - DC: Domain Component 
+
+The takeaway here is that LDAP denotation is used for entries in directory services to describe attributes using values.
+
+## What is LDAP Authentication    
+
+**Bind Operation**
+  - Authenticates clients to the directory server 
+    - EX: You enter your account login information and password. Your information is then sent back to the website. It will use LDAP to check if that user account is a user directory and that the password is valid. If it's valid, then you'll be granted access into that account. 
+
+There are three ways to authenticate: 
+  - Anonymous 
+    - Gives users access to a website without prompting them for a user name or password. 
+  - Simple
+    - Sending the LDAP server the fully qualified DN of the client (user) and the client's clear-text password. This mechanism has security problems because the password can be read from the network.
+  - Simple Authentication and Security Layer (SASL) 
+    - Consists of the client and the server exchanging SASL messages embedded inside LDAP "bind" requests and responses. The "bind" request contains a name field, which is the DN of the directory object that the client wishes to authenticate as. 
+    - Requires both client and server to authenticate. 
+      - One of the most common methods for this is Kerberos. 
+        - **Kerberos** 
+          - A network authentication protocol that is used to authenticate user identity, secure the transfer of user credentials, and more. 
+
