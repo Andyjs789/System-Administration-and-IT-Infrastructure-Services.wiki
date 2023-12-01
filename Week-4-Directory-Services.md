@@ -98,3 +98,55 @@ There are three ways to authenticate:
         - **Kerberos** 
           - A network authentication protocol that is used to authenticate user identity, secure the transfer of user credentials, and more. 
 
+# Active Directory  
+## What is Active Directory    
+
+**Active Directory** 
+  - It runs on Windows Server and enables administrators to manage permissions and access to network resources. Active Directory stores data as objects. An object is a single element, such as a user, group, application or device such as a printer.
+  - It knows how to speak the LDAP protocol and can inter-operate with Linux, OSX and other non Windows hosts using that protocol. 
+  - **Group Policy Objects (GPO)** 
+    - Ways to manage the configuration of Windows machines. 
+    - A virtual collection of policy settings. 
+      - A GPO has a unique name, such as a GUID. Group Policy settings are contained in a GPO. A GPO can represent policy settings in the file system and in the Active Directory. 
+  - **Active Directory Administrative Center (ADAC)** 
+    - A Microsoft tool that admins can use to manage objects in Active Directory; used a lot for everyday tasks. 
+
+Some objects are containers which can contain other objects. Several of the default containers are just called containers and they serve as default locations for certain types of objects. 
+  - **Organizational Unit (OU)** 
+    - A folder or directory for organizing objects within a centralized management system. 
+    - Containers normally cannot contain other containers, but OU's can. 
+
+![image](https://github.com/Andyjs789/System-Administration-and-IT-Infrastructure-Services/assets/123623728/bbcbdaa0-58bc-474d-b245-5fdee84a51a4) 
+
+  - The very first node in this tree is our domain. A domain will have a short name like, example, and the DNS name like, example.com. Objects, particularly computers in the domain, will be given a DNS name that lives in the domain's DNS zone. There's actually one level of hierarchy above a domain that we don't see in this tool. That's a forest.
+    - **Forest** 
+      - An Active Directory forest is the highest level of organization within Active Directory. Each forest shares a single database, a single global address list and a security boundary. By default, a user or administrator in one forest cannot access another forest.
+      - Contains one or more domains and accounts can share resources between domains in the same forest. 
+      - **Computer** 
+        - This is where new AD computer accounts are created. 
+      - **Domain Controller** 
+        - A special server that provides critical services like authentication and authorization for an Active Directory domain. More specifically, a domain controller is a computer that runs the Windows Server operating system and that has Active Directory Domain Services (AD DS) installed on it. 
+          -  They provide central authentication through a network security protocol called Kerberos. Domain controllers get to decide when computers and users can log onto the domain. They also get to decide whether or not they have access to shared resources like file systems and printers.
+        - They host a replica of the Active Directory database and group policy objects. DCs also serve as DNS service to provide name resolution and service discovery to clients. 
+
+Some changes to the AD database can only be safely made by one DC at a time. We task those changes to a single domain controller by granting it a **flexible single master operations** also known as FSMO. 
+  - **Flexible Single Master Operations (FSMO)** 
+    - Are special roles assigned to Active Directory domain controllers (DCs). Each FSMO role can be assigned to only one DC at a time, and that DC is the only one permitted to process a particular type of critical change to Active Directory. 
+
+In order for computers to take advantage of the central authentication service of AD, they have to be joined or bound to Active Directory. Joining a computer to Active Directory means two things: 
+  - AD knows about the computer and has provisioned a computer account for it. 
+  - The computer knows about the Active Directory domain and authenticates with it. 
+
+## Managing Active Directory    
+
+When an active directory domain is first set up, it contains a default user account, administrator and several default user groups. 
+
+**Domain admins** 
+  - Are the administrators of the active directory domain. The administrator account is the only member of this group in a new domain. 
+  - Since the domain can control the configuration of all of the computers that are bound to it, domain admins can become local administrators of all of those machines as well. 
+
+**Enterprise Admins** 
+  - A built-in group that by default has administrative access to all domains in a forest. Enterprise admins is a member of the administrators group in all domains in a forest. 
+
+"The enterprise admin... has more authority than domain admins... and has rights across the entire forest." An enterprise admin has full control over the entire forest and can do anything that would affect multiple domains, like linking group policies to a site that can span domain boundaries. 
+
