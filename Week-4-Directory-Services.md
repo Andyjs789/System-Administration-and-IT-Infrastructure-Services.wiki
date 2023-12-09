@@ -150,3 +150,87 @@ When an active directory domain is first set up, it contains a default user acco
 
 "The enterprise admin... has more authority than domain admins... and has rights across the entire forest." An enterprise admin has full control over the entire forest and can do anything that would affect multiple domains, like linking group policies to a site that can span domain boundaries. 
 
+## Managing Active Directory Users and Groups    
+
+Using *ADAC* you create a new user with a right click selection. 
+  - **Security Account Manager (SAM)** 
+    - A database that is present on computers running Windows operating systems that stores user accounts and security descriptors for users on the local computer. 
+
+AD administrative console lets us create user accounts one at a time. But eventually, we're going to need to create a whole bunch of accounts at once.
+Everything that's being done in ADAC can be done in PowerShell. 
+
+![image](https://github.com/Andyjs789/System-Administration-and-IT-Infrastructure-Services/assets/123623728/8d8e3d63-514b-443e-9866-7e50a60c9596)  
+
+Down at the bottom of the console is a Windows PowerShell history pane, that we can expand to see the commands that are being run by ADAC. When describing the full path of an object in AD, it's normally common to use L dot notation.
+
+## User Accounts and Groups    
+
+In the "new group" box, there are two mandatory settings: 
+Group Type and Group Scope 
+
+![image](https://github.com/Andyjs789/System-Administration-and-IT-Infrastructure-Services/assets/123623728/498831bc-fbf9-4ce4-baf7-738346f213ab)  
+
+The most common and the only one that will be discussed is the security group.
+  - **Security Group** 
+    - Can contain user accounts, computer accounts or other security groups. 
+      - Domain users and domain admins are security groups, they're used to grant or deny access to IT resources. 
+  - **Distribution Group** 
+    - Only designed to group accounts and contacts for email communication. 
+      - Cannot use Distribution group for assigning permissions. 
+      - Would be used to create an email list that included people from outside your domain. 
+
+**Group Scope** 
+  - Has to do with the way that group definitions are replicated across domains. Keeping a lot of large groups synchronized in very large network is a complicated problem. So active directory gives us different types of groups to manage that complexity. 
+  - **Domain Local** 
+    - This is used to assign permission to a resource. 
+      - An example of this would be to create a domain local group that has read access to a network share called Research Share Readers and another with write access called Research Share Writers. 
+  - **Global** 
+    - This is used to group accounts into a role. 
+      - Our example researchers group is a global group. You could have other role-based groups like sales or management. 
+  - **Universal** 
+    - This is used to group global roles in a forest. 
+      - Domain local and global groups aren't replicated outside of the domain that they're defined in, but universal groups are.
+
+## Managing Active Directory User Passwords    
+
+Once a user changes their password in active directory that changes effective on every machine that they are permitted to log onto. With certain exceptions AD doesn't store the user's password instead it stores a one way cryptographic hash of the password. A password turns into a hash easily but a hash can't easily turn into a password. 
+
+After providing the right information for the account, they request their password to be reset because they forgot it. 
+  - You can right click on the user account and then right click his account and click reset password. 
+  - User accounts can be locked by Active Directory due to failing to guess the correct password.
+    - Once this is done, no one can authenticate with the account until the account is unblocked by an admin. 
+
+If this person has used the NTFS, encrypting file system or EFS feature to encrypt files, they can lose access to those files if their password is reset. 
+
+## Joining an Active Directory Domain    
+
+Joining a computer to Active Directory means two things that AD knows about the computer and has provisioned a computer account for it. The computer knows about the Active Directory domain and authenticates with it.
+  - EX: I'm logged into a Windows computer that isn't joined to a domain. This is called a workgroup computer. The name comes from windows work groups, which are a collection of stand-alone computers that work together.
+    - Windows work groups aren't centrally administered, so they'd become harder to manage as the seize of the network grows. 
+    - Joining the Computer to the domain
+      - ![image](https://github.com/Andyjs789/System-Administration-and-IT-Infrastructure-Services/assets/123623728/8f38c666-549d-480c-9f8e-120b5c6dceed)  
+      - Then hit change afterwards, in this window you can see that you have the options to be a member of a domain or a  workgroup. 
+      - I'm going to go ahead and enter our domain name, which is example.com. Now, when I click "Okay" this computer will reach out on the network to find a domain controller for my AD domain. Once it finds the DC, I'll be asked for a username and password to authorize the computer to be joined to the domain. 
+      - The domain controller creates a computer account in the domain for this computer, and this computer reconfigures itself to use AD authentication service.
+    - Joining the Computer to the domain through CLI 
+      - ![image](https://github.com/Andyjs789/System-Administration-and-IT-Infrastructure-Services/assets/123623728/f1a5bf91-acea-4391-af1c-051e7ad783a1)  
+        - The command above is what to put to join domain through CLI 
+
+Over the years, there have been several versions of Active Directory. We refer to these versions as functional levels. An Active Directory domain has a functional level that describes the features that it supports. 
+If you administer Active Directory. You need to know what your domain and forest functional levels are, and may someday need to upgrade your Active Directory forest or domain support new features. 
+
+## Group Policy: Group Policy Object (GPO)    
+
+**Group Policy Object (GPO)** 
+  - A set of policies and preferences that can be applied to a group of objects in the directory. 
+    - *Policies*
+      - Settings that are reapplied every few minutes and aren't meant to be changed even by the local administrators.   
+       >- Using group policy would help standardize the user preferences for each of these teams and help make it more manageable for you to configure, you can create login and log off scripts and apply them to users and computers, you can configure the event log, telling the computer what events should be logged and where the logs should be sent. You can say how many times someone can enter the wrong password before their account is locked. You can install software that you want to be available and block software that you don't want to run. 
+  - When you link a GPO, all of the computers or users under that domain, site, or OU will have that policy applied. 
+  - A GPO can contain computer configuration, user configuration, or both. 
+    - *Computer Configuration* 
+      - Applied when the computer signs into the active directory domain. This will happen each time the computer boots into Windows unless it's disconnected from the network at the time it's booted up. 
+    - *User Configuration* 
+      - Applied when the user account is logged onto the computer. 
+    - In each case, once the GPO is in effect, it's checked and enforced every few minutes. 
+  - 
