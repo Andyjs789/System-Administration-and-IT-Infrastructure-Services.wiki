@@ -233,4 +233,83 @@ If you administer Active Directory. You need to know what your domain and forest
     - *User Configuration* 
       - Applied when the user account is logged onto the computer. 
     - In each case, once the GPO is in effect, it's checked and enforced every few minutes. 
-  - 
+
+How do domain joined computers actually get the GPOs?    
+  - When a domain joined computer or user signs into the domain by contacting a domain controller, that domain controller gives the computer a list of group policies that it should apply. The computer then downloads those policies from a special folder called SYSVOL. 
+  - This folder is replicated between all of the domain controllers and can also contain things like log in and log off scripts. Once the computer has downloaded its GPOs, it applies them to the computer. 
+
+**Windows Registry** 
+  - A hierarchical database of settings that Windows, and many Windows applications use for storing configuration data. 
+    
+## Group Policy Creation and Editing    
+
+**Group Policy Management Console (GPMC)** 
+  - You can also find this in the Server Manager or by running gpmc.msc from the command line.  
+
+![image](https://github.com/Andyjs789/System-Administration-and-IT-Infrastructure-Services/assets/123623728/bf5edda1-7bbb-4f91-8900-3884fe9089d8) 
+
+  - On the left, we see the structure of Active Directory.
+  - GPMC added several containers to it's GUI. These aren't AD containers I'll use. There are management interfaces that only show up in GPMC. 
+  - The Group Policy Objects container will hold all of the GPOs that are defined in the domain. 
+  - The WMI filters container is used to define powerful targeting roles for your GPOs. 
+    - **Windows Management Instrumentation (WMI)** 
+      - A set of specifications from Microsoft for consolidating the management of devices and applications in a network from Windows computing systems. WMI provides users with information about the status of local or remote computer systems. 
+  - Group Policy results is a troubleshooting tool that's used to figure out what Group Policies apply to a computer and user in your network. 
+    - You would use this tool to check on Group Policies that are already applied to a computer or user. 
+  - Group Policy modeling is used to predict which Group Policies will apply to a computer or user in your network. 
+    - You use this tool if you wanted to test a change to your GPOs, OUs, or WMI filters before making real changes in your Active Directory.  
+
+Remember that the users and computer containers are not Organizational Units. Group Policy Objects can only be linked to domain sites and OUs. If computer and user objects are in the default containers, they can only be targeted with GPOs that are linked to domains and sites. 
+
+In a brand new Active Directory domain, there'll be two GPOs that are automatically created; the Default Domain Controller Policy and the Default Domain Policy. 
+  - The Default Domain Policy is a default GPO that's linked to the domain. It applies to all of the computers and users in the domain. 
+  - The Default Domain Controller Policy is linked to the Domain Controllers OU, and applies to the domain controllers. 
+ 
+### Changing one of the Settings in Default Domain Policy    
+
+Before anything, create a back up for the GPO. 
+  - Right-click "Policy" and choose Backup. 
+
+To Change: 
+  - Right-click "Policy" and choose edit. 
+    - This opens the Default Domain Policy into the Group Policy Management Editor. 
+
+![image](https://github.com/Andyjs789/System-Administration-and-IT-Infrastructure-Services/assets/123623728/ca3b05b7-1895-4e65-9f9b-7d1f9295d7ce)  
+
+  - It will show you that the GPO is divided into two sections;
+    - Computer Configuration 
+    - User Configuration 
+
+You can use a settings report as a roadmap to finding the policy that you want to change. 
+In this instance, it's going to be the login attempts that we are trying to change. 
+
+![image](https://github.com/Andyjs789/System-Administration-and-IT-Infrastructure-Services/assets/123623728/2f26c623-e56f-4a9f-b81e-455728806e39)  
+
+Following down the line, you can go from Computer configurations, to Policies, to Windows Settings, to Security settings , and then Account Policies. 
+  - Within the Account Policies, there are 3 policies 
+    - Password Policy
+    - Account Lockout Policy
+    - Kerberos Policy 
+> If a Policy is not defined, the GPO won't make any changes to that setting on the computer that it's applied to. 
+
+  - If you double click on these policies, there will be a tab that says "Explain" that will tell you what the policy configures and what to expect if the policy is not defined. 
+    - Within the explanation in this example, it shows that if the account login attempt is set to zero than there can be no failures in logins. 
+  - To change, there is the other tab that gives a numerical value to change. 
+    - Notice that policies can be tied together and may effect each other depending on the change. 
+  - When you hit "apply" this will immediately place the policy in action.
+    - Normally you want to test out your new policy before launching. 
+
+To Restore: 
+  - In the GPMC, right click again on "Default Domain Policy" in the Group Policy Objects and select "Restore" 
+  - It lists each of the GPO backups that are in the folder that we choose. The name of the policy and the time that it was backed up are listed here along with any descriptions that we provided when we did the backup. If I click on View Settings, it will launch my web browser with the settings report of the backup. 
+
+To use Safely:
+  - Let's say I have a GPO code, example policy. I want to make changes to example policy, but I want to test the changes first to make sure that I don't break production machines. First, I set up a testing OU that contains test machines or user accounts. 
+  - If example policy is usually linked at example.com finance, then computers, then I can create example.com finance computers test and put testing machines in the test OU. This lets the test machines keep all of the existing production GPOs, but gives me a place to link a test GPO that'll override production.
+  - To do this in this example: 
+    - Click "Example" then "New" then "OU" and type in finance. 
+      - Underneath that, you create another OU in finance and type in Test  
+    - You then go to the policy you want, COPY and PASTE it in the GPO so that it can have the default permissions of all the other GPOs. 
+      - This will create a copy of whatever policy you wanted. 
+    - From here, you go back to your test OU and right click and click "Link" and choose the policy you want. 
+
