@@ -448,3 +448,11 @@ If you're using GPO to manage configuration on your machines, then maybe there'l
 
 12. Ensure your expectations for the GPO setting match its actual purpose.
 
+## Mobile Device Management (MDM)    
+
+You can use MDM profiles to do a whole bunch of things. You can pre-configure device settings to make things easier for your end-users, like automatically installing apps and pre-configuring wireless networks. You can also enforce security settings like turning on encryption of the device's storage and requiring as lock screen. 
+
+**Remote Wipe** 
+  - A factory reset that you can trigger from your central MDM, rather than having to do it in person on the device. 
+
+The MDM policies settings are specific to each mobile OS. But those policies can be created and distributed using an enterprise mobility management or EMM system. To enroll a device in mobile device management, you'll sign into the EMM system. That system will then push MDM policies down to the device. A large number of EMM systems can manage MDM policies for Android, iOS, or both. 
