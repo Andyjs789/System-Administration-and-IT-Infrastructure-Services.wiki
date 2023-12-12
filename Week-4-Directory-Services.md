@@ -422,5 +422,29 @@ If you're using GPO to manage configuration on your machines, then maybe there'l
           - This is because they look at Windows Management Instrumentation values to decide if a policy should apply or not. 
             - For example, you could create a GPO that instills a piece of software, but only if a WMI reports that a specific piece of hardware is present. These filters are expensive because they require the Group Policy Engine to perform some query or calculation on every computer that is linked to the policy. 
       
+**Outline of troubleshooting steps for GPO settings that are not being applied:**
 
+1. Check the GPO Scope.
+
+2. Check Security Filtering.
+
+3. Check Read and Apply permissions.
+
+4. Check the Group Policy Delegation.
+
+5. Enable/disable User or Computer configurations.
+
+6. Check the GPO Policy Process Order (LSDOU).
+
+7. Ensure target GPO to OU links are enabled.
+
+8. Check if an upstream GPO is set to Enforced.
+
+9. Check if the affected OU is set to Block Inheritance.
+
+10. Check if loopback is enabled
+
+11. Check MI or WMI filters.
+
+12. Ensure your expectations for the GPO setting match its actual purpose.
 
