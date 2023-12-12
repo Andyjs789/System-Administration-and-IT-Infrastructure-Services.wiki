@@ -313,3 +313,114 @@ To use Safely:
       - This will create a copy of whatever policy you wanted. 
     - From here, you go back to your test OU and right click and click "Link" and choose the policy you want. 
 
+# Group Policy Inheritance and Precedence    
+
+It's a good practice to create a very restrictive GPO that uses very secure conservative security policies and link that to the whole domain. This gives a secure default policy, but some computers need access to certain restrictive parts that go against the GPO. 
+  - EX: Finance needs Excel Macros that are restricted within the general GPO. 
+    - Public access computers need a different wallpaper other than the standard wallpaper for the GPO. 
+When multiple GPOs that contradict each other happen on the **same** computer, there is a certain order based on a set of precedence rules that are followed. 
+  - GPOs are applied based on the containers that contain the computer and user account GPOs that are linked to the least specific or largest container are applied first. GPOs are linked to the most specific or smallest container are applied last.    
+    - In other words, the most vague and largest containers GPO will initiate, but the further down the line and the more specific you get in terms of container, the last GPO will have the final say and restrict/non-restrict regardless of previous GPO contradictions. 
+      - First, any GPOs linked at the AD site are applied then any linked at the domain and then any OUs in order from parent to child. If more than one policy tries to set the same policy or preferences, then the most specific policy wins.
+    - When two GPOs are within the same container, there is an order within the OU that tells you which goes first. 
+
+![image](https://github.com/Andyjs789/System-Administration-and-IT-Infrastructure-Services/assets/123623728/a2ccb684-a57d-42a4-8d37-3c6ca199c2fb)  
+
+    - The highest number is the lowest ranked GPO. So its settings are applied first. Network printers, sales is applied first and network drives sales is applied last. If anything, the network drive policy contradicts the network printer policy and the drive policy wins out.
+
+![image](https://github.com/Andyjs789/System-Administration-and-IT-Infrastructure-Services/assets/123623728/d0b7444a-305b-4b54-b15d-4193e684d6b5)  
+
+  - The Linked Group Policy Objects tab only had one policy, but when switching tabs to Group Policy Inheritance you can see how many GPOs are being applied to "computers" OU. 
+    - The precedence lets you know the order in which the GPOs will be in. 
+    - The location tells you where the policy was linked. 
+
+**Resultant Set of Policy (RSoP)**  
+  - Refers to all the group policies applied to a user and computer.
+    - In Microsoft Windows systems, an RSoP utility (Rsop. msc) is provided to gather computer-specific policy information and create a report about the group policy settings being applied to users and computers.
+  - When you add all of the group policies together for a specific machine and apply precedents rules to them.
+  - There are a lot of ways to get an RSoP report. 
+    - Right Click the Group Policy Results and go to Wizard. 
+    - This wizard will walk through generating a resultant set of policy report for the computer and user of the persons choice. The computer that runs this report will make a remote connection to that computer and ask you to run the report. The report will then be visible in my local GPMC. 
+    - Type in the user you want the report in and get to Finish option. 
+    - The report will show up under the GPMC. 
+
+There are a couple different reasons why the report may not run either, as stated before, there is a connection that needs to be established for remote. 
+  - The PC could be powered off, disconnected from the network, firewall rule that prevents remote reports, etc... 
+
+# Group Policy Troubleshooting    
+
+Common troubleshooting tasks: 
+  - A user isn't able to login to their computer or isn't able to authenticate to the Active Directory domain. 
+    - There are multitude of reasons of why this could've happened:
+      - Too many attempts at a password, changed security settings, software bugs, etc.. 
+      - What's important is to ask the right questions to find out exactly what happened. 
+    - If a domain computer isn't able to locate a domain controller that it can use for authentication, then nothing that relies on Active Directory authentication will work.
+    - Any networking issue that would prevent the computer from contacting the domain controller or its configured DNS servers, which is used to find the domain controller, could be an issue.
+      - Why is DNS so important? 
+        - In order for the computer to contact a domain controller, it needs to find one first. This is done using DNS records. The domain computer will make a DNS request for the SRV records matching the domain that has been bound to.
+        - If the computer can't contact his DNS servers, or if those DNS servers don't have the SRV records that the computer is looking for, then it won't be able to find the domain controller. 
+           - The SRV record we're interest in: _adapt._ tcp. dc._ msdcs.DOMAIN.NAME 
+
+![image](https://github.com/Andyjs789/System-Administration-and-IT-Infrastructure-Services/assets/123623728/8f090bd9-a1cd-42ec-a005-a9e7666fe1c7)  
+
+  - Circled are the SRV records for the domain controller. 
+    - If the SRV records did not show up then there is a possibility that the DNS is misconfigured. 
+      - Domain computers need to use the DNS servers that host my Active Directory domain records. This will often be one or more domain controllers, but it can be a different domain server. Either way, the appropriate DNS servers to use for domain computers should be known and documented. Compare the configuration of the machine to the known good configuration and see if it needs to be adjusted. 
+    - If you're resolving some SRV records, but they appear to be incomplete or incorrect, then in-depth troubleshooting may be required. 
+
+Depending on the configuration of your domain and your computers, it's common that local authentication will continue to work. For a little while, at least. Once someone logs into a domain computer, information required to authenticate that user is copied to the local machine. This means that after the first login, you'll be able to login to the computer, even if the network is disconnected. 
+  - You won't be authenticated to the domain or authorized to access any domain resources like shared folders. Just because someone is able to login doesn't mean that they're able to find the domain controller. 
+
+Another issue that can prevent users from authenticating has to do with the clock. Kerberos is the authentication protocol that AD uses, and is sensitive to time differences.
+  - Not local time zones, but relative UTC time (Coordinated Universal Time). 
+    - If the domain controller and computer don't agree on the UTC time, usually within five minutes, then the authentication attempt will fail. Domain computers usually synchronize their time with domain controllers with the Windows time service. 
+      - But this can sometimes fail. If the computer is disconnected from a domain network for too long, or if the time is changed by software or a local administrator to be too far out of sync, then the computer may not automatically resync with a domain controller. 
+        - You can manually force a domain computer to resync by using the w32tm/rsync command.
+
+# Group Policy Troubleshooting: Common Issues    
+
+A common issue that you might have to troubleshoot is when a GPO-defined policy or a preference fails to apply to a computer. 
+If you're using GPO to manage configuration on your machines, then maybe there'll be a piece of software that should be present. Or there may be a mapped network drive that's missing or a number of things. The common factor will be that something that you created a GPO to configure won't be configured on one or more computers. 
+  - 3 Most Common Reasons: 
+    - **The way Group Policies are applied:**
+      - Depending on how the domain is configured, the Group Policy Engine that applies policy settings to the local machine, may sacrifice the immediate application of some types of policies in order to make log on faster. 
+        - This is called **Fast Log-on Optimization** 
+      - Also, the Group Policy Engine usually tries to make GPO application faster by only applying changes to a GPO instead of the whole GPO. 
+        - In either of these examples, you can force all GPOs to be applied completely and immediately with gpupdate/force. 
+        - If you want to be really thorough, you can run a gpupdate/force/sync. 
+          - The */sync* parameter will make you log off and reboot the computer. 
+            - Some policies only run when the computer is first booted or when a user first logs in. 
+    - **Replication Failure:** 
+      - When changes are made to Active Directory, those changes usually take place on a single domain controller. Those changes then have to be replicated out to other domain controllers. 
+        -  If replication fails, then different computers on your network can have different ideas about the state of Directory objects, like group policy objects. 
+      - The log on server environment variable will contain the name of the domain controller that the computer used to log on. You can see the contents of the variable with this command in PowerShell: $env: LOGONSERVER 
+        - You can also use Command Prompt: %LOGONSERVER% 
+        - Knowing which domain controller you're connected to is useful information to have if you suspect a replication issue.
+      - If you suspect a Replication Failure:
+        - From the Group Policy Management Console, you can check the overall health of the group policy infrastructure. 
+          - Select a domain and look at the status tab. 
+          - This tab will summarize the Active Directory and assist vault replication status for the domain. It may be showing result from a recent test, so force it to run a new analysis by clicking on "Detect Now." 
+          - What we want to see is that all of our domain controllers are listed under domain controllers with replication in sync. If they are, then we can be sure that there are no replication issues that will affect our group policy objects. 
+
+![image](https://github.com/Andyjs789/System-Administration-and-IT-Infrastructure-Services/assets/123623728/b5689843-8480-47af-9aec-3e60a7a39783)  
+
+          - Depending on the size and complexity of your Active Directory infrastructure and the reliability and throughput of the network links between your AD sites, it's possible for replication to take a few minutes to complete. 
+          - If replication doesn't complete in a reasonable amount of time, you may need to troubleshoot Active Directory replication.
+    - **Trying to figure out why a GPO isn't applying to a computer** 
+      - First thing to do is run RSoP report. 
+      - You can use the Group Policy Management Console, or you can run a command on a computer directly to generate the report. 
+        - gpresult /R 
+      - If you want a full report like the one for GPMC 
+        - gpresult /H FILENAME.html 
+          - This will give me a report that's an HTML web page that I can open in my browser. 
+      - With this report in hand, look for some things. 
+        - Is the GPO that I want to apply listed? Was it linked to an OU that contains the computer that I'm troubleshooting? Is the GPO that I care about listed under applied GPOs or under denied GPOs? If it was denied, what was denied reason? Did another GPO win for the policy of preference that I'm trying to configure?
+      - Each GPO can be configured within a Security Filter.
+        - Is the security filter set to something besides authenticated users? If so, then that may mean that you have to be in a specific group in order to read or apply the GPO. 
+      - Each GPO can also be configured with a WMI filter. 
+        - A WMI filter lets you apply a GPO based in the configuration of the computer. WMI filters are powerful but expensive and easy to misconfigure.
+          - This is because they look at Windows Management Instrumentation values to decide if a policy should apply or not. 
+            - For example, you could create a GPO that instills a piece of software, but only if a WMI reports that a specific piece of hardware is present. These filters are expensive because they require the Group Policy Engine to perform some query or calculation on every computer that is linked to the policy. 
+      
+
+
