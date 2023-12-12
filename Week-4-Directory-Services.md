@@ -313,7 +313,7 @@ To use Safely:
       - This will create a copy of whatever policy you wanted. 
     - From here, you go back to your test OU and right click and click "Link" and choose the policy you want. 
 
-# Group Policy Inheritance and Precedence    
+## Group Policy Inheritance and Precedence    
 
 It's a good practice to create a very restrictive GPO that uses very secure conservative security policies and link that to the whole domain. This gives a secure default policy, but some computers need access to certain restrictive parts that go against the GPO. 
   - EX: Finance needs Excel Macros that are restricted within the general GPO. 
@@ -347,7 +347,7 @@ When multiple GPOs that contradict each other happen on the **same** computer, t
 There are a couple different reasons why the report may not run either, as stated before, there is a connection that needs to be established for remote. 
   - The PC could be powered off, disconnected from the network, firewall rule that prevents remote reports, etc... 
 
-# Group Policy Troubleshooting    
+## Group Policy Troubleshooting    
 
 Common troubleshooting tasks: 
   - A user isn't able to login to their computer or isn't able to authenticate to the Active Directory domain. 
@@ -377,7 +377,7 @@ Another issue that can prevent users from authenticating has to do with the cloc
       - But this can sometimes fail. If the computer is disconnected from a domain network for too long, or if the time is changed by software or a local administrator to be too far out of sync, then the computer may not automatically resync with a domain controller. 
         - You can manually force a domain computer to resync by using the w32tm/rsync command.
 
-# Group Policy Troubleshooting: Common Issues    
+## Group Policy Troubleshooting: Common Issues    
 
 A common issue that you might have to troubleshoot is when a GPO-defined policy or a preference fails to apply to a computer. 
 If you're using GPO to manage configuration on your machines, then maybe there'll be a piece of software that should be present. Or there may be a mapped network drive that's missing or a number of things. The common factor will be that something that you created a GPO to configure won't be configured on one or more computers. 
