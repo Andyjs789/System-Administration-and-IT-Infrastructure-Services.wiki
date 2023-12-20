@@ -107,3 +107,59 @@ While it's important to have a backup solution for infrastructure and critical s
 One solution to user backup is to use a cloud service designed for sinking and backing up files across platforms, and devices. 
   - Examples of these are: Dropbox, Apple, iCloud and Google Drive 
 
+# Disaster Recovery Plans  
+## What's a Disaster Recovery Plan?    
+
+**Disaster Recovery Plan** 
+  - A disaster recovery plan is a collection of documented procedures and plans on how to react and handle an emergency or disaster scenario from the operational perspective. 
+    - The goal of the disaster recovery plan is to minimize disruption to business and IT operations by keeping downtime of systems to a minimum and preventing significant data loss. 
+    - Disaster recovery plan will actually cover preventive measures and detection measures on top of the post-disaster recovery approach. 
+      - **Preventive Measures** 
+        - Cover any procedures or systems in place that will proactively minimize the impact of a disaster. 
+          - This includes things like regular backups and redundant systems. 
+        - Anything that's done before an actual disaster that's able to reduce the overall downtime of the event is considered preventative.
+> For example, a standard for critical and network infrastructure or service to have redundant power supplies. They're often fed from different power sources like battery backup. This is designed to minimize the downtime that would be caused by one power supply failing or a power outage. 
+
+      - **Detection Measures** 
+        - Meant to alert you and your team that a disaster has occurred that can impact operation.
+        - Different types of Sensors
+          - Environmental 
+          - Flood
+          - Temp and Humidity 
+          - Smoke 
+
+      - **Corrective or Recovery Measures** 
+        - Enacted after a disaster has occurred.
+          - These measures involve steps like restoring lost data from backups or rebuilding and re-configuring systems that were damaged. 
+
+> When one system in a redundant pair suffers a failure, it's called a single point of failure. This is because it only takes one failure now to completely take the system down. That's not a scenario you want to be in.
+
+## Designing a Disaster Recovery Plan    
+
+**Designing a Disaster Recovery Plan**
+
+  - **Risk Assessment** 
+    - Allows you to prioritize certain aspects of the organization that are more at risk fi there's an unforeseen event. 
+  - **Determine Backup and Recovery Systems** 
+    - Ideally, you should have regular automated backups to backup systems located both on site and off site. It's also critical that you have data recovery procedures clearly documented and kept up to date. 
+  - **Determine Detection and Alert Measures** 
+    - Make sure you have a comprehensive system in place that can quickly detect and alert you to service outages or abnormal environmental conditions.
+  - **Test these Systems** 
+    - Simulate the conditions of your monitoring systems are designed to catch, make sure the detection thresholds actually fire the alerts like they're supposed to.
+  - **Determine Recovery Measures** 
+    - This includes steps like restoring a corrupted database from a backup or rebuilding and reconfiguring a server. 
+
+**Preventative Measures** 
+
+Redundancies shouldn't be limited only to systems, anything critical to operations should be made redundant whenever possible.
+  - This includes power delivery or supply, communication systems, data links and hardware. 
+  - If it's something critical to permit operations, it should probably have a redundant spare just in case. 
+
+**Operational documentation:**
+  - Make sure that every important operational procedure is documented and accessible.
+    - This includes things like setting up and configuring critical systems in infrastructure. Any steps or specific configuration details that are needed to restore 100% functionality to core systems and services should be documented in detail. 
+
+Monitor the conditions that indicate that a problem is likely to occur.
+  - Monitor conditions of service and infrastructure equipment: 
+    - Temperature, CPU load and network load. 
+      - For a service monitoring for error rates and requests per second will give you insight into the performance of the system.
