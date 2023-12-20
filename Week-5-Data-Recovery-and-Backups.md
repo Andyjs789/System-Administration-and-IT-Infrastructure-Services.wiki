@@ -60,4 +60,50 @@ This may not be the best long term solution, there are a lot more questions to a
           - File-based backup support either complete backups or incremental ones.
           - System image backup support differential mode, only backing up blocks on the disk that have changed since the last backup.
 
+## Testing Backups    
+
+It isn't sufficient to just set up regular backups. That's only half of the equation. The other half is a recovery process, and that process needs to be tested regularly.
+  - **Restoration Procedures** 
+    -  Should be documented and accessible so that anyone with the right access can restore operations when needed.
+  - **Disaster Recovery Testing** 
+    - Regularly testing and documenting the results to make sure it works now and in the future. 
+    - Tests once a year or so. 
+
+## Types of Backups    
+
+Ways to Perform Regular Backups: 
+  - **Full Backup** 
+    - Making a copy of the data to be fully backed up. 
+    - The full unmodified content of all files to be backed up is included in this backup mechanism whether the data was modified or not.
+      - In the case of data that doesn't change very often like operating system configuration files, this approach can be inefficient. You're backing up multiple copies of data that isn't changing which way space and uses bandwidth unnecessarily. 
+  - **Differential Backup**  
+    - The advantage is that you aren't storing backups of duplicated unchanging data. Only the files that changed are backed up, saving us some storage space and time to form the backup. 
+
+> In both cases, you wouldn't want to ignore either or. Over time, you will track and store a lot of copies of files that change a lot, which will also take up more disk space over time. 
+> - To avoid this, is a good practice to perform *infrequent full backups* while also doing more *frequent differential backups.* 
+  
+  - **Regular Incremental Backups** 
+    - While the *differential backup* backs files that have been changed or created, an incremental backup is when only the data that's changed in files is backed up.
+
+But because this approach only source differences in the files that have changed since the last incremental backup, it's possible that all incremental backups are needed to fully reconstruct the files. If one of these incremental backups is missing or corrupt, it might not be possible to recover data any more recently than the last full backup.
+Another drawback is that recovery might be more time consuming. This is because the most recent version of backed up data has to be recreated by integrating the last full backup with each incremental backup that follows. The super large files that are changing frequently, this could require a lot of time to process.
+
+  - **File Compression** 
+    - This is a mechanism of storing the same data while requiring less space by using complex algorithms. 
+      - Not all data types lend themselves to being compressed. This means that space savings from compression will depend on what you're backing up. 
+      - To recover data from a backup, it needs to be *decompressed* first. Depending on the size of your backups, this could take a lot of time and this space to expand. You can use a commercial NAS device or configure a fast server with a large amount of disk space. 
+
+What happens if everything stored in one disk failed to restore? 
+  - **Redundant Array of Independent Disks (RAID)** 
+    - A method of taking multiple physical disks and combining them into one large virtual disk. 
+    - Depending on the characteristics desired from the array, various RAID levels prioritize features like performance, capacity, or reliability.
+    - RAID arrays are a great inexpensive way of creating a lot of data capacity while minimizing risk of data loss in the event of disk failure.
+    > - RAID isn't a backup solution. It's a data storage solution that has some hardware failure redundancy available in some of the RAID levels. But storing data on a RAID array doesn't protect against accidentally deleting files or malware corrupting your data. 
+
+## User Backups    
+
+While it's important to have a backup solution for infrastructure and critical systems, you also have to think about your users and their valuable files.  There are likely to be lots of more client devices to back up compared to infrastructure ones. 
+
+One solution to user backup is to use a cloud service designed for sinking and backing up files across platforms, and devices. 
+  - Examples of these are: Dropbox, Apple, iCloud and Google Drive 
 
