@@ -30,3 +30,34 @@ Losing everything due to physical damages is why off-site backups are strongly r
       - Needs large amounts of bandwidth depending on how much data you're sending off-site and how fast the internet connection is. 
 
 ## Backup Solutions    
+
+How to decide on a DIY backup system or one of many cloud providers?
+
+**On-site:** 
+  - As simple as buying a commercial NAS device. 
+  - Loading it with a lot of hard drives and sending data over the network. 
+This may not be the best long term solution, there are a lot more questions to ask for a DIY. 
+  - How do you grow the disk capacity when you need more storage space?
+  - How do you handle the failed hard disk? 
+    - This will fail, it will be in time. 
+  - How long do you need to hang onto backups for? 
+    - This answer will impact your long-term storage needs and overall cost to maintain a backup system. 
+      - One approach which balances cost with convenience is to archive older data using a slower but cheaper storage mechanism. 
+        - **Data Type** 
+          - Used in long term archival purposes. 
+          - These are a lot like audio cassette tapes, since they use pools of magnetic tape run through machines that allow data to be written to and read back from the tape.
+          - Tape storage is cheap, but isn't as easy or quick to access as data stored on hard drive or solid state drives. 
+
+**Command Utility**     
+  - rsync
+    - Rsync isn't explicitly a backup tool, but it's very commonly used as one.
+    - It's a file transfer utility that's designed to efficiently transfer and synchronize files between locations or computers. Rsync supports compression and can use SSH to securely transfer data over a network. 
+      - Using SSH, it can also synchronize files between remote machines, making it super useful for simple automated backups. 
+      - Apples model is **Time Machine**
+        -  It operates using an incremental backup model. Time machines supports restoring an entire system from backup or individual files. It even allows restoring older versions of backup files.
+      - Microsoft model is **Backup and restore** 
+        - This has two modes of operation, is a file-based version where files are backed up to a zip archive or there's the system image where the entire disk saved block-by-block to a file.
+          - File-based backup support either complete backups or incremental ones.
+          - System image backup support differential mode, only backing up blocks on the disk that have changed since the last backup.
+
+
