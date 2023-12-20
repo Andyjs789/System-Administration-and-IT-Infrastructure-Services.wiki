@@ -118,7 +118,7 @@ One solution to user backup is to use a cloud service designed for sinking and b
         - Cover any procedures or systems in place that will proactively minimize the impact of a disaster. 
           - This includes things like regular backups and redundant systems. 
         - Anything that's done before an actual disaster that's able to reduce the overall downtime of the event is considered preventative.
-> For example, a standard for critical and network infrastructure or service to have redundant power supplies. They're often fed from different power sources like battery backup. This is designed to minimize the downtime that would be caused by one power supply failing or a power outage. 
+        - > For example, a standard for critical and network infrastructure or service to have redundant power supplies. They're often fed from different power sources like battery backup. This is designed to minimize the downtime that would be caused by one power supply failing or a power outage.  
 
       - **Detection Measures** 
         - Meant to alert you and your team that a disaster has occurred that can impact operation.
