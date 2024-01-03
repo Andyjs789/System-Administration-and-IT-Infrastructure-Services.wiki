@@ -163,3 +163,45 @@ Monitor the conditions that indicate that a problem is likely to occur.
   - Monitor conditions of service and infrastructure equipment: 
     - Temperature, CPU load and network load. 
       - For a service monitoring for error rates and requests per second will give you insight into the performance of the system.
+
+# Post-Mortems    
+## What's A Post-Mortem?    
+
+We create a post-mortem after an incident, an outage, or some event when something goes wrong, or at the end of a project to analyze how it went. 
+  - The purpose of a post-mortem is to learn something from an event or project, not to punish anyone or highlight mistakes. 
+  - Sharing post-mortems with other teams at an organization helps encourage a culture of learning from mistakes. 
+    - You might trigger a thought of some other team member that might have a similar issue
+    - You might find an area to improve that may include teams that weren't included in the incident. 
+
+## Writing a Post-Mortem    
+
+Starts with a brief paragraph of:
+  - What the incident was
+  - How long it lasted 
+  - What the impact was
+  - How it was fixed 
+> Be mindful of time zones when including time. 
+
+Then you have a timeline of key event: 
+  - Everything that happened within the event
+    - When it started
+    - When people involved were notified or realized what was going on. 
+    - Every action taken in an attempt to resolve the situation should also be identified. 
+
+Next a very detailed report of the root cause. 
+  - This could be because a configuration change was pushed live without proper testing
+    - If the cause stemmed from a lack of testing, this might indicate areas for improvement in task verification.
+  - A command has a typo 
+    - If it was from a typo command, this may reveal the need to automate a manual process. 
+
+A more detailed explanation of the resolution and recovery efforts should be documented next. This is similar to the timeline covered earlier and should include the dates, times, and time zones. 
+  - It should go into more detail about what steps were taken to recover, the rational, and the reasoning behind those actions, and what the outcome of each step was. 
+    - Including the rationale gives those reading the report more context on how the event played out. 
+
+Close out the report with a list of specific actions that should be taken to avoid the same scenario from happening again. 
+  - While it's outside the scope of a postmortem report to come up with solutions to these gaps, there should be listed areas for improvement.
+
+One thing that often gets overlooked in post-mortem is what went well, but this is just as important as analyzing what went wrong. 
+  - It's good to highlight what went well, such as fail-safe or fail-over systems that worked as designed and prevented a much larger incident.  
+    - For some folks, like those in finance, this is good news. It justifies any cost associated with these systems by clearly demonstrating a tangible benefit.
+    -  This is important for any preventative system since they are frequently viewed as unnecessary costs by those that may not fully understand their benefit. 
